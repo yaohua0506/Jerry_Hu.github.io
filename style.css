@@ -886,6 +886,114 @@ img.avatar::after { display: none; }
   color: var(--text-3);
 }
 
+/* 时间线终点：结构化留白的「下一段旅程」
+   .pending 的斜纹底在塞进正文后会显花，这里换成纯白，只留虚线边框 */
+.pending.pending-detailed {
+  padding: 16px 18px 18px;
+  background: #fff;
+}
+.pending-detailed .pending-title { color: var(--text); }
+.pending-detailed .pending-note { margin-bottom: 14px; }
+
+/* 已知的前提：客观事实，用淡蓝块和下方「待定」区分开 */
+.journey-known {
+  margin: 0 0 12px;
+  padding: 10px 13px 10px 28px;
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+.journey-known li { position: relative; }
+.journey-known li::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: .68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.journey-known .en { margin-top: 1px; font-size: 11px; color: var(--text-3); }
+
+/* 三条开放式路径 */
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.journey-card {
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.journey-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.journey-card-title .en { margin-top: 1px; font-size: 11px; color: var(--text-4); }
+.journey-card-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-3);
+}
+.journey-card-note .en { margin-top: 2px; font-size: 11px; color: var(--text-4); }
+
+/* 现在就能定的标准 */
+.journey-criteria {
+  padding: 12px 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+.journey-criteria-label {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--text-3);
+}
+.journey-criteria-label .en { margin-top: 1px; font-size: 11px; font-weight: 400; color: var(--text-4); }
+.journey-criteria ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+.journey-criteria li::marker { color: var(--accent); font-weight: 600; }
+.journey-criteria .en { margin-top: 1px; font-size: 11px; color: var(--text-4); }
+
+.journey-link {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.journey-link .en { margin-top: 2px; font-size: 11.5px; color: var(--text-4); }
+
+/* 终点节点：实心浅蓝，表示「到这里，往后的空白是有准备的」 */
+.tl-item.is-final::before {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .08);
+}
+
 /* 空白经历卡片（高中 / 大学） */
 .exp.is-blank {
   border-style: dashed;
@@ -1284,6 +1392,9 @@ img.avatar::after { display: none; }
   .hero-stats li { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; }
   .hero-stats strong { font-size: 19px; }
 
+  /* 三条路径：窄屏改单列，避免每张卡只剩两三个字一行 */
+  .journey-grid { grid-template-columns: minmax(0, 1fr); }
+
   .awards li { padding: 12px 14px 12px 16px; }
   /* 证书缩略图：窄屏改为上下排，避免挤压文字 */
   .awards li.award-media { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -1304,6 +1415,10 @@ img.avatar::after { display: none; }
   .exp-head.has-logo { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
   .school-logo { width: 52px; height: 52px; border-radius: 12px; }
   .tl-logo { width: 24px; height: 24px; }
+
+  .pending.pending-detailed { padding: 14px 14px 16px; }
+  .journey-known { padding: 9px 11px 9px 26px; }
+  .journey-card, .journey-criteria { padding: 11px 12px; }
 }
 
 /* ============================================================\n   14 打印（Ctrl+P 存成 PDF 当简历）
@@ -1423,6 +1538,26 @@ img.avatar::after { display: none; }
     background: none;
   }
   .pending-inline { border-color: #999; background: none; }
+
+  /* 下一段旅程：黑白打印时压成单列灰框，避免三栏挤成窄条 */
+  .pending.pending-detailed { padding: 8px 10px 10px; background: none; }
+  .pending-detailed .pending-note { margin-bottom: 8px; }
+  .journey-known, .journey-criteria {
+    padding: 6px 8px 6px 20px;
+    border-color: #999;
+    background: none;
+  }
+  .journey-criteria { padding: 6px 8px; }
+  .journey-grid { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 8px; }
+  .journey-card { padding: 6px 8px; border-color: #999; box-shadow: none; }
+  .journey-criteria-label { margin-bottom: 4px; }
+  .journey-criteria ol { gap: 3px; }
+  .journey-link { margin-top: 8px; }
+  .tl-item.is-final::before {
+    background: #fff;
+    border-color: #666;
+    box-shadow: none;
+  }
 
   .tags li { border-color: #999; background: none; }
   .tags li.is-blank { border-style: dashed; color: #666; }
