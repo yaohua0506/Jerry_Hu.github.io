@@ -281,9 +281,26 @@
     <section class="section" id="honors">
       <h2>荣誉与作品 <span class="h2-en">Honors &amp; Works</span></h2>
 
-      <p>值得被记住的证书、比赛和作品，先从空白开始。<span class="en">Certificates, contests and works worth remembering — starting from blank.</span></p>
+      <p>已经收好的第一张证书，以及留白的位置。<span class="en">The first certificate on the wall — and the spaces left blank.</span></p>
 
       <ul class="awards">
+        <li class="award-media">
+          <div class="award-body">
+            <strong>[金奖]</strong> <strong>Math Kangaroo 袋鼠数学思维挑战 · 全国金奖</strong>
+            <span class="award-date">2026.03</span>
+            <br /><span class="award-org">Math Kangaroo China · 阿思丹 ASEEDER · Grade 8 · Level D</span>
+            <span class="en">National Gold Award · Math Kangaroo China 2026</span>
+          </div>
+          <a class="award-thumb" href="images/KANGAROO_2026.jpg" target="_blank" rel="noopener"
+             data-photo="images/KANGAROO_2026.jpg"
+             data-title="Math Kangaroo 中国区 · 全国金奖证书"
+             data-alt="2026 年 Math Kangaroo China 全国金奖证书，获奖者胡君宇，天津市武清区六力学校，八年级 Level D"
+             aria-label="查看 Math Kangaroo 全国金奖证书大图">
+            <img src="images/KANGAROO_2026-thumb.jpg"
+                 alt="2026 年 Math Kangaroo China 全国金奖证书（胡君宇）"
+                 width="320" height="452" loading="lazy" decoding="async" />
+          </a>
+        </li>
         <li class="is-blank">
           <strong>[H1]</strong> <strong>奖项或作品名称待填写</strong>
           <span class="award-date">YYYY.MM</span>
@@ -332,6 +349,17 @@
   </main>
 </div>
 
+<!-- ================= 图片弹层（证书 / 照片大图） ================= -->
+<dialog class="photo-modal" id="photoModal" aria-labelledby="photoTitle">
+  <div class="photo-head">
+    <p class="photo-title" id="photoTitle">查看大图</p>
+    <button class="photo-close" id="photoClose" type="button" aria-label="关闭大图">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <img class="photo-image" id="photoImage" src="" alt="" decoding="async" />
+</dialog>
+
 <script>
 (function () {
   var doc = document.documentElement;
@@ -377,6 +405,35 @@
   var printBtn = document.getElementById('printBtn');
   if (printBtn) {
     printBtn.addEventListener('click', function () { window.print(); });
+  }
+
+  /* ---------- 图片弹层：证书 / 照片大图 ---------- */
+  var photoModal = document.getElementById('photoModal');
+  var photoImage = document.getElementById('photoImage');
+  var photoTitle = document.getElementById('photoTitle');
+  var photoClose = document.getElementById('photoClose');
+  var photoTriggers = document.querySelectorAll('[data-photo]');
+  if (photoModal && photoImage && typeof photoModal.showModal === 'function') {
+    [].forEach.call(photoTriggers, function (a) {
+      a.addEventListener('click', function (e) {
+        var src = a.getAttribute('data-photo');
+        if (!src) return;
+        e.preventDefault();
+        photoImage.src = src;
+        photoImage.alt = a.getAttribute('data-alt') || '';
+        if (photoTitle) photoTitle.textContent = a.getAttribute('data-title') || '查看大图';
+        photoModal.showModal();
+        /* 焦点落在弹层容器，避免一打开就给关闭按钮套上焦点环 */
+        photoModal.focus();
+      });
+    });
+    if (photoClose) {
+      photoClose.addEventListener('click', function () { photoModal.close(); });
+    }
+    /* 点击遮罩区域关闭 */
+    photoModal.addEventListener('click', function (e) {
+      if (e.target === photoModal) photoModal.close();
+    });
   }
 
   /* ---------- 滚动淡入 ---------- */

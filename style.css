@@ -1052,6 +1052,113 @@ img.avatar::after { display: none; }
 
 .awards .en { margin-top: 2px; font-size: 11.5px; color: var(--text-4); }
 
+/* 带证书缩略图的奖项：文字左、证书缩略图右 */
+.awards li.award-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+.award-body { min-width: 0; }
+.award-thumb {
+  display: block;
+  width: 118px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+  line-height: 0;
+  cursor: zoom-in;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease);
+}
+.award-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.award-thumb:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+.award-thumb:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 4px;
+}
+
+/* 图片弹层（证书 / 照片大图） */
+.photo-modal {
+  width: auto;
+  max-width: min(94vw, 900px);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text);
+  overflow: auto;
+  box-shadow: 0 24px 64px -24px rgba(15, 23, 42, .55);
+}
+.photo-modal::backdrop {
+  background: rgba(10, 10, 11, .55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.photo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.photo-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.photo-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color .18s var(--ease), border-color .18s var(--ease),
+              color .18s var(--ease);
+}
+.photo-close:hover {
+  background: var(--bg-tint);
+  border-color: var(--border-2);
+  color: var(--text);
+}
+.photo-close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.photo-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(92vh - 56px);
+  margin: 0 auto;
+  padding: 14px 16px 18px;
+  background: none;
+  object-fit: contain;
+}
+.photo-modal:focus-visible,
+.photo-modal:focus { outline: none; }
+
 .footer {
   margin-top: 48px;
   padding-top: 18px;
@@ -1178,6 +1285,9 @@ img.avatar::after { display: none; }
   .hero-stats strong { font-size: 19px; }
 
   .awards li { padding: 12px 14px 12px 16px; }
+  /* 证书缩略图：窄屏改为上下排，避免挤压文字 */
+  .awards li.award-media { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .award-thumb { justify-self: start; width: 104px; }
 }
 
 @media (max-width: 520px) {
@@ -1321,6 +1431,9 @@ img.avatar::after { display: none; }
 
   .awards li { padding: 0 0 6px; border: 0; border-radius: 0; }
   .awards li::before { display: none; }
+  /* 纸质简历不印证书照片 */
+  .awards li.award-media { display: block; }
+  .awards li.award-media .award-thumb { display: none; }
   .awards li.is-blank { border-bottom: 1px dashed #999; background: none; }
   .award-date { background: none; padding: 0; border: 0; }
   .awards li.is-blank .award-date { border: 0; }
